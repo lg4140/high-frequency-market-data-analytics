@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import numpy as np
 import pandas as pd
 
@@ -41,6 +43,9 @@ def downsample_market_data(df: pd.DataFrame) -> pd.DataFrame:
 
     for key, group in df.groupby(["id", "date"]):
         downsampled.append(downsample_one_group(key, group))
+
+    if not downsampled:
+        return pd.DataFrame()
 
     return (
         pd.concat(downsampled, ignore_index=True)

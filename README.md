@@ -2,15 +2,18 @@
 
 ## Project Overview
 
-This project demonstrates a Python-based workflow for processing high-frequency market data, aligning multi-frequency trading records, engineering market microstructure features, and analyzing limit order book dynamics.
+This project presents a reusable Python workflow for processing high-frequency market data, aligning multi-frequency trading records, engineering market microstructure features, and analyzing limit order book dynamics.
 
-The workflow is designed for limit order book snapshot data and trade data with different update frequencies. It covers data ingestion, validation, feature engineering, time-based aggregation, visualization, last-price classification, and order book event detection.
+The workflow is designed for two common data sources in market microstructure analytics:
 
-> **Confidentiality Note:** The original dataset and task materials are not included. This repository contains a sanitized and reusable portfolio version using generic code structure and synthetic demo data.
+- **Limit order book snapshots** with bid/ask prices and quantities across multiple price levels.
+- **Trade records** with cumulative volume, cumulative amount, and last traded price.
+
+> **Confidentiality Note:** The original dataset and task materials are not included. This repository is a sanitized portfolio version that uses generic code structure and synthetic demo data only.
 
 ## Analytical Context
 
-High-frequency financial data often comes from multiple sources and frequencies. Order book snapshots may update every few seconds, while trade records may update less frequently. To support downstream analysis, these datasets need to be cleaned, validated, aligned, and transformed into structured analytical features.
+High-frequency financial data often comes from multiple sources and different update frequencies. Order book snapshots may update every few seconds, while trade records may update at a lower frequency. To support downstream research, these datasets need to be cleaned, validated, aligned, and transformed into structured analytical features.
 
 This project focuses on:
 
@@ -19,6 +22,7 @@ This project focuses on:
 - Limit order book feature engineering
 - Intraday liquidity and price movement analysis
 - Order book event detection
+- Reusable, modular Python code for market data analytics
 
 ## Expected Input Schema
 
@@ -99,6 +103,12 @@ Market microstructure features include:
 - Compare price movement with best-level bid/ask liquidity.
 - Add annotated bar charts for liquidity quantities.
 
+## Demo Visualization
+
+The figure below shows cumulative bid/ask returns and best-level bid/ask liquidity using synthetic demo data.
+
+![Cumulative Return and Liquidity](figures/cumulative_return_liquidity_demo.png)
+
 ### 8. Last-Price Order Book Classification
 
 Classify the last traded price into order book categories from `-5` to `5`:
@@ -125,6 +135,7 @@ For each detected event, the workflow records:
 
 ```text
 src/
+  __init__.py
   data_loader.py
   feature_engineering.py
   resampling.py
@@ -153,7 +164,7 @@ sample_data/
 ## How to Run
 
 1. Clone the repository.
-2. Install dependencies:
+2. Create an environment and install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -165,7 +176,7 @@ pip install -r requirements.txt
 jupyter notebook notebooks/market_data_analytics_demo.ipynb
 ```
 
-The demo notebook uses synthetic sample data generated in memory. No proprietary data is required.
+The demo notebook generates synthetic high-frequency market data in memory. No proprietary data is required.
 
 ## Key Takeaways
 
@@ -173,3 +184,4 @@ The demo notebook uses synthetic sample data generated in memory. No proprietary
 - Aligned multi-frequency market data while preserving full snapshot coverage.
 - Generated interpretable market microstructure features for intraday price and liquidity analysis.
 - Identified order book liquidity patterns through last-price classification and free-hole addition detection.
+- Packaged the workflow into reusable Python modules suitable for analytics and research workflows.

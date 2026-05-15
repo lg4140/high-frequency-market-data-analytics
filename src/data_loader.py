@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Iterable
 
@@ -37,6 +39,14 @@ def add_datetime_and_sort(df: pd.DataFrame) -> pd.DataFrame:
         df["date"].astype(str) + " " + df["time"].astype(str)
     )
     return df.sort_values(["id", "date", "datetime"]).reset_index(drop=True)
+
+
+def validate_required_columns(df: pd.DataFrame, required_columns: Iterable[str]) -> None:
+    """Raise a clear error if required columns are missing."""
+    required_columns = list(required_columns)
+    missing = [col for col in required_columns if col not in df.columns]
+    if missing:
+        raise ValueError(f"Missing required columns: {missing}")
 
 
 def validate_market_data(

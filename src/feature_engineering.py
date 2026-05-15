@@ -1,11 +1,22 @@
+from __future__ import annotations
+
+import numpy as np
 import pandas as pd
 
 
 def add_bid_ask_imbalance(df: pd.DataFrame) -> pd.DataFrame:
-    """Add best-level bid-ask imbalance."""
+    """Add best-level bid-ask imbalance.
+
+    The feature is defined as (bid1q - ask1q) / (bid1q + ask1q).
+    When the denominator is zero, the value is set to NaN.
+    """
     df = df.copy()
     denominator = df["bid1q"] + df["ask1q"]
-    df["bid_ask_imba"] = (df["bid1q"] - df["ask1q"]) / denominator
+    df["bid_ask_imba"] = np.where(
+        denominator != 0,
+        (df["bid1q"] - df["ask1q"]) / denominator,
+        np.nan,
+    )
     return df
 
 
@@ -25,11 +36,16 @@ def merge_trade_snapshot(
     df_snapshot: pd.DataFrame,
     df_trade: pd.DataFrame,
 ) -> pd.DataFrame:
-    """Align lower-frequency trade data with higher-frequency snapshot data."""
+    """Align lower-frequency trade data with higher-frequency snapshot data.
+
+    A left merge is used so that full snapshot coverage is preserved.
+    Trade variables are forward-filled within each stock and trading day.
+    """
     df = df_snapshot.merge(
         df_trade.drop(columns=["datetime"], errors="ignore"),
         on=["id", "date", "time"],
         how="left",
+        validate="one_to_one",
     )
 
     if len(df) != len(df_snapshot):

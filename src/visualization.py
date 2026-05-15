@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -6,7 +10,7 @@ def plot_cumulative_return_liquidity(
     df_down: pd.DataFrame,
     stock_id: int,
     trading_date: int,
-    save_path: str | None = None,
+    save_path: str | Path | None = None,
 ):
     """Plot cumulative bid/ask returns and best-level bid/ask quantities."""
     plot_data = df_down[
@@ -34,6 +38,7 @@ def plot_cumulative_return_liquidity(
     axes[0].set_title(f"Cumulative Return and Liquidity: Stock {stock_id}, {trading_date}")
     axes[0].legend()
 
+    # Width in days because matplotlib stores datetimes as days.
     bar_width = 0.003
     axes[1].bar(
         plot_data["datetime"] - pd.Timedelta(minutes=1),
@@ -73,6 +78,8 @@ def plot_cumulative_return_liquidity(
     plt.tight_layout()
 
     if save_path:
+        save_path = Path(save_path)
+        save_path.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(save_path, dpi=150, bbox_inches="tight")
 
     return fig, axes

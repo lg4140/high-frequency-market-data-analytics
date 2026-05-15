@@ -1,12 +1,10 @@
-# Raw or confidential data
+# Raw and confidential data
 data/
 snapshot/
 trade/
 *.csv
 *.xlsx
 *.xls
-
-# Confidential outputs
 *.html
 *.pdf
 
@@ -17,6 +15,10 @@ trade/
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
 
-# System files
+# System
 .DS_Store
