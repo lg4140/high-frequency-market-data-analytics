@@ -1,0 +1,22 @@
+# Raw or confidential data
+data/
+snapshot/
+trade/
+*.csv
+*.xlsx
+*.xls
+
+# Confidential outputs
+*.html
+*.pdf
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# System files
+.DS_Store
